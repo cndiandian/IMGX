@@ -19,6 +19,7 @@ enum EnglishTranslations {
         .webpLossless: "Lossless WebP",
         .jpegTransparency: "JPEG fills transparent areas with white.",
         .keepTransparency: "This format preserves transparency.",
+        .widthPreset: "W %@ px",
         .customSize: "Custom Size",
         .width: "Width",
         .height: "Height",

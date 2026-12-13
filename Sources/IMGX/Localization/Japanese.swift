@@ -19,6 +19,7 @@ enum JapaneseTranslations {
         .webpLossless: "WebP ロスレス圧縮",
         .jpegTransparency: "JPEG の透明部分は白色になります。",
         .keepTransparency: "この形式では透明度が保持されます。",
+        .widthPreset: "幅 %@ px",
         .customSize: "カスタムサイズ",
         .width: "幅",
         .height: "高さ",

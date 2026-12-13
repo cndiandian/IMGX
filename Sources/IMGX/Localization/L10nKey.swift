@@ -18,6 +18,7 @@ enum L10nKey: String, CaseIterable, Sendable {
     case webpLossless
     case jpegTransparency
     case keepTransparency
+    case widthPreset
     case customSize
     case width
     case height

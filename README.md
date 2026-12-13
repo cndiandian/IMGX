@@ -22,7 +22,7 @@ Drag the divider to inspect compression quality, or switch to Split view. File s
 
 - **Compress and convert:** batch export to WebP, JPEG, PNG, or GIF, with adjustable quality and lossless WebP.
 - **Compare actual results:** inspect the original and encoded image using Slider or Split view before exporting.
-- **Resize:** keep the original size, scale to 50% or 25%, or set custom dimensions while preserving aspect ratio.
+- **Resize:** keep the original size, scale to 50% or 25%, choose a width of 128, 256, 512, or 1024 pixels, or set custom dimensions while preserving aspect ratio.
 - **Process folders:** recursively import images and PDFs and preserve their folder structure on export.
 - **Convert PDF pages:** preview each page and export numbered images using the current format and size settings.
 - **Use the clipboard:** paste screenshots, copied images, or files copied in Finder; copy the current converted result to another app.
@@ -205,7 +205,7 @@ These environment variables are available only in Debug builds. They do not chan
 | `IMGX_DEV_SMALL_WINDOW=1` | Check the small-window layout |
 | `IMGX_DEV_INPUTS` | Import newline-separated file paths at launch |
 
-The unified check runs 54 Swift tests and 25 offline script tests covering encoding, alpha, EXIF orientation, sizing, import deduplication, folder structure, PDF pages and rotation, cancellation races, preview/export consistency, file protection, canvas accessibility, and update verification. Script tests mock signing and Apple tools without accessing credentials or uploading the app.
+The unified check runs 56 Swift tests and 25 offline script tests covering encoding, alpha, EXIF orientation, sizing, import deduplication, folder structure, PDF pages and rotation, cancellation races, preview/export consistency, file protection, canvas accessibility, and update verification. Script tests mock signing and Apple tools without accessing credentials or uploading the app.
 
 Script tests can also run independently:
 

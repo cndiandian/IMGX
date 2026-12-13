@@ -27,13 +27,16 @@ enum OutputFormat: String, CaseIterable, Identifiable, Sendable {
 }
 
 enum SizePreset: String, CaseIterable, Identifiable, Sendable {
-    case original, half, quarter, custom
+    case original, half, quarter
+    case width128 = "128", width256 = "256", width512 = "512", width1024 = "1024"
+    case custom
     var title: String {
         switch self {
         case .original: L10n.text(.originalSize)
         case .half: "50%"
         case .quarter: "25%"
         case .custom: L10n.text(.custom)
+        case .width128, .width256, .width512, .width1024: L10n.text(.widthPreset, rawValue)
         }
     }
     var id: Self { self }
@@ -57,6 +60,9 @@ struct ConversionSettings: Equatable, Sendable {
         case .original: break
         case .half: scale = 0.5
         case .quarter: scale = 0.25
+        case .width128, .width256, .width512, .width1024:
+            guard let width = Double(size.rawValue) else { throw CodecError.invalidDimensions }
+            scale = width / Double(sourceWidth)
         case .custom:
             let w = try ImageSizing.dimension(width)
             let h = try ImageSizing.dimension(height)

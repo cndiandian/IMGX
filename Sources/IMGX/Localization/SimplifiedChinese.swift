@@ -19,6 +19,7 @@ enum SimplifiedChineseTranslations {
         .webpLossless: "WebP 无损压缩",
         .jpegTransparency: "JPEG 不支持透明，透明区域将铺白。",
         .keepTransparency: "当前格式保留透明通道。",
+        .widthPreset: "宽 %@ px",
         .customSize: "自定义尺寸",
         .width: "宽度",
         .height: "高度",

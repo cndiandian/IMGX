@@ -19,6 +19,7 @@ enum TraditionalChineseTranslations {
         .webpLossless: "WebP 無損壓縮",
         .jpegTransparency: "JPEG 不支援透明，透明區域會填為白色。",
         .keepTransparency: "目前格式保留透明色版。",
+        .widthPreset: "寬 %@ px",
         .customSize: "自訂尺寸",
         .width: "寬度",
         .height: "高度",
