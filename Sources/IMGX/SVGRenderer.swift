@@ -4,11 +4,17 @@ import Foundation
 /// 本机 SVG 静态栅格化，独立位图上下文确保像素尺寸不随 Retina 倍率变化。
 enum SVGRenderer {
     static func render(_ data: Data, maximumDimension: Int? = nil, outputSize: CGSize? = nil) throws -> CGImage {
-        guard data.count <= 16 * 1024 * 1024, let text = String(data: data, encoding: .utf8),
-              !text.localizedCaseInsensitiveContains("<!DOCTYPE"),
-              !text.localizedCaseInsensitiveContains("<!ENTITY") else { throw SVGError.unsupported }
+        guard data.count <= 16 * 1024 * 1024, let text = String(data: data, encoding: .utf8) else { throw SVGError.unsupported }
+        // SVG 图标常带标准 PUBLIC/SYSTEM 文档类型声明。移除声明后交给两个解析器，
+        // 避免把它误判为外部图片，也确保原生渲染器没有机会加载远程 DTD。
+        // 只接受不含内部子集的普通声明；实体声明仍不支持。
+        let declaration = #"<!DOCTYPE\s+svg(?:\s+(?:PUBLIC\s+(?:"[^"]*"|'[^']*')\s+(?:"[^"]*"|'[^']*')|SYSTEM\s+(?:"[^"]*"|'[^']*')))?\s*>"#
+        let sanitized = text.replacingOccurrences(of: declaration, with: "", options: .regularExpression)
+        guard !sanitized.localizedCaseInsensitiveContains("<!DOCTYPE"),
+              !sanitized.localizedCaseInsensitiveContains("<!ENTITY") else { throw SVGError.unsupported }
+        let renderData = Data(sanitized.utf8)
         let metadata = SVGMetadata()
-        let parser = XMLParser(data: data)
+        let parser = XMLParser(data: renderData)
         parser.shouldProcessNamespaces = true
         parser.shouldResolveExternalEntities = false
         parser.delegate = metadata
@@ -24,7 +30,7 @@ enum SVGRenderer {
         }
         let w = Int(width.rounded(.up)), h = Int(height.rounded(.up))
         guard w > 0, h > 0, w <= ImageSizing.maximumPixelCount / h,
-              let image = NSImage(data: data), !image.representations.isEmpty,
+              let image = NSImage(data: renderData), !image.representations.isEmpty,
               let context = CGContext(data: nil, width: w, height: h, bitsPerComponent: 8,
                                       bytesPerRow: w * 4, space: ImageCodec.colorSpace,
                                       bitmapInfo: ImageCodec.bitmapInfo) else { throw CodecError.decode }

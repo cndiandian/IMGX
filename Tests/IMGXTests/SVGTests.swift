@@ -79,3 +79,26 @@ let svgFixture = """
     #expect(try Data(contentsOf: file) == original)
     #expect(Thumbnail.load(url: file)?.width == 96)
 }
+
+
+@Test func svgAcceptsOrdinaryDoctypeWithoutLoadingDTD() throws {
+    let reference = try SVGRenderer.render(Data(svgFixture.utf8))
+    for declaration in [
+        #"<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">"#,
+        #"<!DOCTYPE svg SYSTEM "file:///nonexistent/imgx-svg.dtd">"#,
+        "<!DOCTYPE svg>",
+        "<!DOCTYPE svg PUBLIC '-//W3C//DTD SVG 1.1//EN'\n 'https://example.invalid/not-loaded.dtd'>"
+    ] {
+        let data = Data((#"<?xml version="1.0" standalone="no"?>"# + declaration + svgFixture).utf8)
+        let rendered = try SVGRenderer.render(data)
+        #expect(rendered.width == reference.width && rendered.height == reference.height)
+        #expect(try rgba(rendered, x: 10, y: 40) == rgba(reference, x: 10, y: 40))
+        #expect(try rgba(rendered, x: 90, y: 40)[3] == 0)
+    }
+    for declaration in [
+        #"<!DOCTYPE svg [<!ENTITY x "text">]>"#,
+        #"<!DOCTYPE svg SYSTEM "https://example.invalid/a.dtd" [<!ENTITY x SYSTEM "file:///etc/passwd">]>"#
+    ] {
+        #expect(throws: SVGError.unsupported) { try SVGRenderer.render(Data((declaration + svgFixture).utf8)) }
+    }
+}

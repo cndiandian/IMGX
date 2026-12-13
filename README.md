@@ -112,7 +112,7 @@ Rendered PDF pages are subject to the same dimension and pixel limits. Locked en
 
 Import self-contained static UTF-8 SVG files through Choose Images, drag and drop, or folder import. SVGs are rasterized locally with a transparent background and can be exported to WebP, JPEG, PNG, or GIF. Original size uses the SVG width/height (CSS pixels, with physical units converted at 96 DPI), falling back to its viewBox; files without either use 300×150 pixels. Custom output sizes render directly from the vector source.
 
-The system renderer handles supported SVG shapes, paths, gradients, and text. SVG animation, scripts, embedded raster images, external resources/stylesheets, and DTD/entity declarations are not supported. The standard output dimension and pixel limits apply. SVG output is not provided.
+The system renderer handles supported SVG shapes, paths, gradients, and text. SVG animation, scripts, embedded raster images, external resources/stylesheets, and internal DTD subsets/entity declarations are not supported. The standard output dimension and pixel limits apply. Ordinary SVG DOCTYPE declarations are removed locally before rendering; their external DTD is never loaded. SVG output is not provided.
 
 ## Updates and FAQ
 
@@ -205,7 +205,7 @@ These environment variables are available only in Debug builds. They do not chan
 | `IMGX_DEV_SMALL_WINDOW=1` | Check the small-window layout |
 | `IMGX_DEV_INPUTS` | Import newline-separated file paths at launch |
 
-The unified check runs 53 Swift tests and 25 offline script tests covering encoding, alpha, EXIF orientation, sizing, import deduplication, folder structure, PDF pages and rotation, cancellation races, preview/export consistency, file protection, canvas accessibility, and update verification. Script tests mock signing and Apple tools without accessing credentials or uploading the app.
+The unified check runs 54 Swift tests and 25 offline script tests covering encoding, alpha, EXIF orientation, sizing, import deduplication, folder structure, PDF pages and rotation, cancellation races, preview/export consistency, file protection, canvas accessibility, and update verification. Script tests mock signing and Apple tools without accessing credentials or uploading the app.
 
 Script tests can also run independently:
 
