@@ -47,6 +47,7 @@ enum SimplifiedChineseTranslations {
         .chooseExport: "选择导出文件夹",
         .exportImages: "导出图片",
         .exportFailures: "。失败原因可在文件列表查看。",
+        .svgUnsupported: "无法读取此 SVG。请使用不含脚本、嵌入图片和外部资源的 UTF-8 静态 SVG。",
         .animationTooLarge: "动图超过 500 帧或所有帧合计 3200 万像素的限制。",
         .animationFirstFrame: "PNG/JPEG 仅导出首帧。",
         .animationPreview: "动图 · %@ 帧",

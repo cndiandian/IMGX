@@ -96,7 +96,7 @@ Pages render at **300 DPI on a white background**, respecting crop bounds and ro
 
 | Type | Support |
 | --- | --- |
-| Image input | JPG, JPEG, PNG, HEIC, GIF, and WebP (including animated GIF/WebP) |
+| Image input | JPG, JPEG, PNG, HEIC, GIF, WebP (including animated GIF/WebP), and SVG |
 | Document input | PDF, converted page by page |
 | Image output | WebP, JPEG (`.jpg`), PNG, GIF |
 | Transparency | Preserved in PNG and WebP; GIF uses palette transparency; JPEG flattens onto white |
@@ -107,6 +107,12 @@ Animated GIF and WebP inputs retain their frames, timing, and playback count whe
 Complete preservation of EXIF, ICC, HDR, or other metadata is not guaranteed; keep your originals if you need this information. The file list and settings do not persist between launches.
 
 Rendered PDF pages are subject to the same dimension and pixel limits. Locked encrypted PDFs, corrupt documents, and documents without pages cannot be imported. A page that fails to preview or export reports an error without preventing other valid items from being processed.
+
+### SVG input
+
+Import self-contained static UTF-8 SVG files through Choose Images, drag and drop, or folder import. SVGs are rasterized locally with a transparent background and can be exported to WebP, JPEG, PNG, or GIF. Original size uses the SVG width/height (CSS pixels, with physical units converted at 96 DPI), falling back to its viewBox; files without either use 300×150 pixels. Custom output sizes render directly from the vector source.
+
+The system renderer handles supported SVG shapes, paths, gradients, and text. SVG animation, scripts, embedded raster images, external resources/stylesheets, and DTD/entity declarations are not supported. The standard output dimension and pixel limits apply. SVG output is not provided.
 
 ## Updates and FAQ
 
@@ -199,7 +205,7 @@ These environment variables are available only in Debug builds. They do not chan
 | `IMGX_DEV_SMALL_WINDOW=1` | Check the small-window layout |
 | `IMGX_DEV_INPUTS` | Import newline-separated file paths at launch |
 
-The unified check runs 50 Swift tests and 25 offline script tests covering encoding, alpha, EXIF orientation, sizing, import deduplication, folder structure, PDF pages and rotation, cancellation races, preview/export consistency, file protection, canvas accessibility, and update verification. Script tests mock signing and Apple tools without accessing credentials or uploading the app.
+The unified check runs 53 Swift tests and 25 offline script tests covering encoding, alpha, EXIF orientation, sizing, import deduplication, folder structure, PDF pages and rotation, cancellation races, preview/export consistency, file protection, canvas accessibility, and update verification. Script tests mock signing and Apple tools without accessing credentials or uploading the app.
 
 Script tests can also run independently:
 

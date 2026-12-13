@@ -252,7 +252,7 @@ struct ContentView: View {
                 .help(L10n.text(.addImagesHelp))
                 .padding(.top, 30)
             Text(L10n.text(.dropHint)).foregroundStyle(.secondary).padding(.top, 16)
-            Text("JPG · JPEG · PNG · WebP · HEIC · GIF · PDF")
+            Text("JPG · JPEG · PNG · WebP · HEIC · GIF · SVG · PDF")
                 .font(.system(size: 11)).foregroundStyle(.secondary).padding(.top, 24)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -372,7 +372,7 @@ struct ContentView: View {
             VStack(spacing: 16) {
                 Image(systemName: "square.and.arrow.down").font(.system(size: 40))
                 Text(L10n.text(.releaseToAdd)).font(.title2.weight(.semibold))
-                Text("JPG · JPEG · PNG · WebP · HEIC · GIF · PDF").foregroundStyle(.secondary)
+                Text("JPG · JPEG · PNG · WebP · HEIC · GIF · SVG · PDF").foregroundStyle(.secondary)
                 Text(L10n.text(.localOriginals)).font(.caption).foregroundStyle(.secondary)
             }
         }

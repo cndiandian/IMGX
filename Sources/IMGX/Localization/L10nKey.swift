@@ -47,6 +47,7 @@ enum L10nKey: String, CaseIterable, Sendable {
     case exportImages
     case exportFailures
     case preview
+    case svgUnsupported
     case animationTooLarge
     case animationFirstFrame
     case animationPreview

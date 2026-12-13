@@ -31,6 +31,7 @@ struct ImageAnimation: Sendable {
 struct ImageSequence: Sendable {
     let first: CGImage
     var animation: ImageAnimation? = nil
+    var svgData: Data? = nil
 }
 
 enum AnimationCodec {
@@ -227,11 +228,19 @@ extension ImageCodec {
         defer { if accessed { scope.stopAccessingSecurityScopedResource() } }
         if let pageNumber { return ImageSequence(first: try PDFRenderer.render(url: url, pageNumber: pageNumber)) }
         let data = try Data(contentsOf: url)
+        if url.pathExtension.lowercased() == "svg" { return ImageSequence(first: try SVGRenderer.render(data), svgData: data) }
         if let animation = try AnimationCodec.decode(data) { return ImageSequence(first: animation.frames[0].image, animation: animation) }
         return ImageSequence(first: try decode(data))
     }
 
     static func encode(sequence: ImageSequence, settings: ConversionSettings) throws -> Data {
+        if let svg = sequence.svgData {
+            let (width, height) = try settings.outputSize(width: sequence.first.width, height: sequence.first.height)
+            let raster = try SVGRenderer.render(svg, outputSize: CGSize(width: width, height: height))
+            var rasterSettings = settings
+            rasterSettings.size = .original
+            return try encode(image: raster, settings: rasterSettings)
+        }
         if let animation = sequence.animation, settings.format == .gif || settings.format == .webp {
             return try AnimationCodec.encode(animation, settings: settings)
         }

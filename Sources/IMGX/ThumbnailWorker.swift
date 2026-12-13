@@ -7,6 +7,10 @@ enum Thumbnail {
         let access = scope.startAccessingSecurityScopedResource()
         defer { if access { scope.stopAccessingSecurityScopedResource() } }
         if let pageNumber { return try? PDFRenderer.render(url: url, pageNumber: pageNumber, maximumDimension: 96) }
+        if url.pathExtension.lowercased() == "svg" {
+            guard let data = try? Data(contentsOf: url) else { return nil }
+            return try? SVGRenderer.render(data, maximumDimension: 96)
+        }
         if let source = CGImageSourceCreateWithURL(url as CFURL, nil) {
             let options: [CFString: Any] = [
                 kCGImageSourceCreateThumbnailFromImageAlways: true,

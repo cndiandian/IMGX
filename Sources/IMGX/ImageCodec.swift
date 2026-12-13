@@ -26,7 +26,7 @@ struct EncodedImage: Sendable {
 }
 
 enum ImageCodec {
-    static let supportedExtensions: Set<String> = ["jpg", "jpeg", "png", "webp", "heic", "gif"]
+    static let supportedExtensions: Set<String> = ["jpg", "jpeg", "png", "webp", "heic", "gif", "svg"]
     static let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
     static let bitmapInfo = CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue
 
@@ -72,7 +72,9 @@ enum ImageCodec {
         let accessed = scope.startAccessingSecurityScopedResource()
         defer { if accessed { scope.stopAccessingSecurityScopedResource() } }
         if let pageNumber { return try PDFRenderer.render(url: url, pageNumber: pageNumber) }
-        return try decode(Data(contentsOf: url))
+        let data = try Data(contentsOf: url)
+        if url.pathExtension.lowercased() == "svg" { return try SVGRenderer.render(data) }
+        return try decode(data)
     }
 
     static func convert(url: URL, settings: ConversionSettings) throws -> EncodedImage {

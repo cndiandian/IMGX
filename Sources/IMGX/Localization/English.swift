@@ -47,6 +47,7 @@ enum EnglishTranslations {
         .chooseExport: "Choose Export Folder",
         .exportImages: "Export Images",
         .exportFailures: ". See the file list for failure details.",
+        .svgUnsupported: "Unable to read this SVG. Use a self-contained, static UTF-8 SVG without scripts, embedded images, or external resources.",
         .animationTooLarge: "Animation exceeds the limit of 500 frames or 32 million total frame pixels.",
         .animationFirstFrame: "PNG/JPEG exports only the first frame.",
         .animationPreview: "Animated · %@ frames",

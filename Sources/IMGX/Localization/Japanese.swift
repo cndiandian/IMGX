@@ -47,6 +47,7 @@ enum JapaneseTranslations {
         .chooseExport: "書き出し先フォルダを選択",
         .exportImages: "画像を書き出す",
         .exportFailures: "。失敗の詳細はファイルリストで確認できます。",
+        .svgUnsupported: "SVG を読み込めません。スクリプト、埋め込み画像、外部リソースを含まない UTF-8 の静的 SVG を使用してください。",
         .animationTooLarge: "アニメーションが500フレームまたは合計3200万画素の上限を超えています。",
         .animationFirstFrame: "PNG/JPEG は最初のフレームのみ書き出します。",
         .animationPreview: "アニメーション · %@ フレーム",

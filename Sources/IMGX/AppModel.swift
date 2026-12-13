@@ -218,7 +218,7 @@ final class AppModel {
         guard !isExporting, NSApp.mainWindow?.attachedSheet == nil else { return }
         let panel = NSOpenPanel()
         panel.title = L10n.text(.chooseInput)
-        panel.allowedContentTypes = [UTType.jpeg, .png, .webP, .heic, .gif, .pdf, .folder]
+        panel.allowedContentTypes = [UTType.jpeg, .png, .webP, .heic, .gif, .svg, .pdf, .folder]
         panel.prompt = L10n.text(.open)
         panel.allowsMultipleSelection = true
         panel.canChooseDirectories = true
